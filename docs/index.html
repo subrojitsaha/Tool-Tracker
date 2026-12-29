@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day tasks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4623a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Day tasks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="tab"><div id="grip" title="Drag to move"></div><button id="open" aria-label="Open tasks"><span id="n">0</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l8 8 8-8"/></svg></button></div>
+<div id="panel">
+<header><div><h1 id="date">Today</h1><p id="left">Opening your list</p></div>
+<button id="shut" hidden aria-label="Fold away"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l8-8 8 8"/></svg></button></header>
+<main>
+<form class="ask" id="connect" hidden>
+<p><label for="link">Connect your sheet to sync your phone and laptop. Paste the link from the setup guide.</label></p>
+<input id="link" type="url" autocomplete="off" placeholder="https://script.google.com/…/exec?code=…"><button class="go">Connect</button>
+</form>
+<div class="ask" id="ask" hidden><p id="asktext"></p><button class="go" id="askgo"></button></div>
+<section>
+<label for="brief">What do you need to do?</label>
+<textarea id="brief" placeholder="Finish the onboarding flow by 4, call the bank, and tomorrow send Riya the icons"></textarea>
+<div class="acts"><button class="quiet" id="asis" hidden>Add without sorting</button><button class="go" id="sort">Sort into tasks</button></div>
+<p id="hint" hidden></p><p id="msg" role="status" hidden></p>
+</section>
+<section id="list">
+<h2 id="h-today">Today</h2><p id="empty">Opening your list.</p><ul id="today"></ul>
+<h2 id="h-next">Coming up</h2><ul id="next"></ul>
+<details id="d-done"><summary id="h-done">Done today</summary><ul id="done"></ul></details>
+</section>
+<button class="quiet" id="sync" type="button">Not connected</button>
+</main>
+<div id="toast" role="status" hidden><span id="toasttext"></span><button id="undo">Undo</button></div>
+</div>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

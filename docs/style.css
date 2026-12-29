@@ -1,0 +1,79 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1311);--ink:light-dark(#21130e,#f9ece6);--soft:light-dark(#6d5850,#bda59b);
+--field:light-dark(#fdeee8,#2b1f1b);--line:light-dark(#ecd9d1,#40302a);--late:light-dark(#b8310c,#ff8b66);
+--hot:#f4623a;--onhot:#260b02}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#panel{min-height:100%;display:flex;flex-direction:column}
+header{background:var(--hot);color:var(--onhot);padding:calc(20px + env(safe-area-inset-top)) max(16px,calc((100% - 1040px)/2)) 22px;display:flex;align-items:flex-start;gap:12px}
+header>div{flex:1}
+h1{margin:0;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+#left{margin:6px 0 0;font-weight:500}
+#shut{width:44px;flex:none;margin:-6px -6px 0 0}
+#shut svg,#tab svg{display:block;margin:auto}
+main{flex:1;width:100%;max-width:1072px;margin:0 auto;padding:16px 16px 72px;display:grid;gap:8px 40px;align-content:start}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--field);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.ask p{margin:0;flex:1 1 200px;font-size:15px}
+.go{background:var(--hot);color:var(--onhot);font-weight:600;padding:0 18px}
+.go:disabled{opacity:.45;cursor:default}
+.quiet{padding:0 12px;font-weight:500}
+.quiet:hover,#shut:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+label[for=brief]{display:block;font-weight:600;margin-bottom:6px}
+#brief{display:block;width:100%;min-height:92px;max-height:300px;resize:vertical;border:0;border-radius:14px;background:var(--field);padding:12px 14px;field-sizing:content}
+#brief::placeholder{color:var(--soft);opacity:1}
+#brief.live{box-shadow:inset 0 0 0 2px var(--hot)}
+.acts{display:flex;align-items:center;gap:8px;margin-top:8px}
+.acts .go{margin-left:auto}
+#hint,#msg{margin:6px 0 0;font-size:14px;color:var(--soft)}
+#msg{color:var(--late)}
+h2,summary{font-size:15px;font-weight:600;margin:16px 0 2px;color:var(--soft)}
+summary{cursor:pointer;padding:10px 0;margin:8px 0 0}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:flex-start}
+.tick{width:44px;height:48px;flex:none;margin-left:-10px;display:grid;place-items:center}
+.tick i{width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}
+.tick:hover i{border-color:var(--hot);background:var(--field)}
+.tick svg{opacity:0}
+.done .tick i{background:var(--hot);border-color:var(--hot);color:var(--onhot)}.done .tick svg{opacity:1}
+.what{flex:1;text-align:left;padding:11px 0;border-radius:6px;overflow-wrap:anywhere}
+.what b{display:block;font-weight:500;line-height:1.35}
+.must .what b{font-weight:700}
+.done .what b{text-decoration:line-through;color:var(--soft);font-weight:400}
+.what small{display:block;font-size:14px;color:var(--soft)}
+.what em{font-style:normal;font-weight:600;color:var(--late)}
+.edit{padding:0 0 12px 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.edit input{width:100%;height:44px;border:0;border-radius:10px;background:var(--field);padding:0 10px}
+.edit #edit-title{grid-column:1/-1}
+.edit button{background:var(--field);font-weight:500}
+#empty{color:var(--soft);padding:14px 0;margin:0;max-width:34em}
+#toast{position:fixed;left:50%;bottom:14px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:12px;padding:2px 6px 2px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);font-size:15px}
+#toast button{font-weight:700;padding:0 10px}
+@media(min-width:860px){body:not(.pin) main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}body:not(.pin) main>.ask{grid-column:1/-1}body:not(.pin) header{padding-block:40px 36px}body:not(.pin) h1{font-size:52px}#list h2:first-child{margin-top:0}}
+/* pinned to the screen edge */
+#tab{display:none}
+.pin,html:has(.pin){background:transparent;overflow:hidden}
+.pin #panel{height:100%;min-height:0;background:var(--bg);border-radius:18px 0 0 18px;overflow:hidden;border:1px solid var(--line);border-right:0}
+.pin header{padding:14px 14px 14px 16px;app-region:drag;-webkit-app-region:drag}
+.pin h1{font-size:24px}.pin #left{margin-top:2px;font-size:15px}
+.pin button,.pin input,.pin textarea{app-region:no-drag;-webkit-app-region:no-drag}
+.pin main{min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 16px 14px}.pin main>*{flex:none;margin:0}.pin #list{order:1;flex:1;overflow-y:auto}.pin main>section:not(#list){order:2}.pin #list h2:first-child{margin-top:0}
+.pin #brief{min-height:68px}
+.mini #panel{display:none}
+.mini #tab{display:flex;flex-direction:column;position:absolute;top:0;right:0;width:52px;height:96px;background:var(--hot);color:var(--onhot);border-radius:16px 0 0 16px;overflow:hidden}
+#grip{height:20px;flex:none;display:grid;place-items:center;cursor:grab;app-region:drag;-webkit-app-region:drag}
+#grip::before{content:"";width:20px;height:4px;border-radius:2px;background:currentColor;opacity:.5}
+#open{flex:1;width:100%;border-radius:0;font-weight:700;font-size:19px;line-height:1;padding:0 0 8px}
+#open:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+#open:focus-visible{outline-offset:-4px;outline-color:var(--onhot)}
+#open span{display:block;margin-bottom:5px}
+@media(prefers-reduced-motion:no-preference){.tick i{transition:background .15s,border-color .15s}#brief.busy{animation:b 1.2s ease-in-out infinite alternate}@keyframes b{to{opacity:.5}}}
+#connect input{flex:1 1 200px;height:44px;border:0;border-radius:10px;background:var(--bg);padding:0 12px}
+#sync{justify-self:start;color:var(--soft);font-size:14px;margin-left:-12px;text-align:left}
+.pin #sync{order:3;min-height:32px;margin-bottom:-8px}

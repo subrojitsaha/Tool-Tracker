@@ -1,0 +1,16 @@
+{
+  "name": "day-tasks",
+  "productName": "Day tasks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Day tasks as an arrow at the edge of the Windows screen",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . \"Day tasks\" --platform=win32 --arch=x64 --out=dist --overwrite --extra-resource=../docs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}
